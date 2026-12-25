@@ -17,7 +17,7 @@ response=client.chat.completions.create(                        # This is the fu
     messages=[
         {
             "role":"user",                                      # This tells the AI Model who is trying to access the AI Model  - follows Key model
-            "content":"Tell me few things about AI in a small paragraph"        # This tells the question which is asked to the AI Model        - follows Value model
+            "content":"Write a small poem about love with rhyming of words at end of each line"        # This tells the question which is asked to the AI Model        - follows Value model
         }
     ])
 
