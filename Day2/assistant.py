@@ -15,23 +15,19 @@ print("="*40)
 
 conversation=[]                                         # This stores the conversation history
 
-while True:
-    user_input = input("\nYou: ")
-
-    conversation.append(                                # This appends the user sent messages into the conversation history
+conversation.append(                                    # Helps to keep the conversation clear and concise  
         {
             "role":"user",
-            "content":user_input
+            "content":"Give the responses in a clear and concise manner. Avoid unnecessary details and keep the answers brief by not letting the word limit exceed 50 words. If the answer is not known, respond with 'I don't know'."
         }
     )
 
-    if user_input.lower()=="quit":
-        print("Exiting the chatbot, Goodbye!")
-        break
+while True:
+    user_input = input("\nYou: ")
 
     if user_input.lower()=="history":
 
-        print("\n","="*40)
+        print("="*40)
         print("Showing Conversation History")
         print("="*40)
 
@@ -40,6 +36,17 @@ while True:
 
         print("="*40)
         break
+
+    if user_input.lower()=="quit":
+        print("Exiting the chatbot, Goodbye!")
+        break
+
+    conversation.append(                                # This appends the user sent messages into the conversation history
+        {
+            "role":"user",
+            "content":user_input
+        }
+    )
 
     response=client.chat.completions.create(
         model=os.getenv("MODEL"),
