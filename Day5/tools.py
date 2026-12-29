@@ -1,0 +1,47 @@
+from datetime import datetime                   # To import the date and time library 
+import random                                           # To import the random library
+import secrets                                  # To import the secrets library
+import string                            
+
+def get_current_time():
+    
+    """Return the current date and time."""
+
+    return datetime.now().strftime("%d-%m-%Y %I:%M:%S %p")
+
+def roll_dice():
+
+    """Return a random number between 1 and 6."""
+
+    return random.randint(1,6)
+
+def generate_password(length=12):
+
+    """Generate a secure random password."""
+
+    characters = (
+        string.ascii_letters + string.digits + string.punctuation
+    ) 
+
+    password = ""
+
+    for _ in range(length):
+
+        password += secrets.choice(characters)
+
+    return password
+
+def read_text_file(filename):
+
+    try:
+
+        with open(filename, "r") as file:
+
+            content=file.read()
+
+            return content
+        
+    except FileNotFoundError:
+
+        return None
+
