@@ -196,6 +196,81 @@ while True:
             print("\nAI Model:", ai_reply)
     
             continue
+    
+    if text.startswith("ask"):                                     
+
+                parts=user_input.split(maxsplit=2)                                 # This splits the user input into two parts: the command "ask" and the rest of the input, which is expected to be a file name
+                
+                #print(parts)                                                       # Just for debugging purposes, this line prints the parts of the user input after splitting
+
+                file_name=parts[1].strip()   
+                question=parts[2].strip()
+
+                file_content=read_text_file(
+                    "data/"+file_name
+                )
+        
+                conversation.append(
+                    {
+                        "role":"user",
+                        "content":f"Explain the following document clearly {file_name}"
+                    }
+                    
+                )
+        
+                if file_content is None:
+        
+                    print("\nAI Model: Sorry, the file was not found.")
+        
+                    conversation.append(
+                        {
+                            "role":"assistant",
+                            "content":"Sorry, the file was not found."
+                        }
+                        
+                    )
+                    continue
+        
+                prompt=f"""You are given a document.
+                        Answer the user's question using only the information present in the document.
+                        If the answer is not available, say "I couldn't find that information in the document."
+                        Document:
+                        {file_content}
+                        Question:
+                        {question}
+                        """
+        
+                response=client.chat.completions.create(
+                        model=os.getenv("MODEL"),
+                        messages=[
+                        
+                                {
+                                    "role":"system",
+                                    "content":"You are a helpful assistant."
+                                },
+                        
+                                {
+                                    "role":"user",
+                                    "content":prompt
+                                }
+                        
+                                ]
+                    )
+        
+                ai_reply=response.choices[0].message.content
+        
+                
+                conversation.append(
+                    {
+                        "role":"assistant",
+                        "content":ai_reply
+                    }
+                    
+                )
+        
+                print("\nAI Model:", ai_reply)
+        
+                continue
 
     else:
 
